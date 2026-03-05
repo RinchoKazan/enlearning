@@ -1,0 +1,78 @@
+{% extends "word/base.html" %}
+
+{% block title %}{{ word.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div>
+        <h1 class="h3 mb-1">{{ word.title }}</h1>
+        {% if word.sound %}
+          <audio controls class="w-100 mt-2">
+            <source src="{{ word.sound.url }}">
+            Ваш браузер не поддерживает аудио.
+          </audio>
+        {% endif %}
+      </div>
+
+      {# если будешь добавлять кнопки редактирования/удаления #}
+      {# <a class="btn btn-sm btn-outline-secondary" href="#">Редактировать</a> #}
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header">Описание</div>
+      <div class="card-body">
+        {% if word.description %}
+          <ul class="mb-0">
+            {% for line in word.description %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">Нет описания.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header">Примеры</div>
+      <div class="card-body">
+        {% if word.examples %}
+          <ul class="mb-0">
+            {% for ex in word.examples %}
+              <li>{{ ex }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">Нет примеров.</div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header">Синонимы</div>
+      <div class="card-body">
+        {% if word.synonyms.all %}
+          <div class="d-flex flex-wrap gap-2">
+            {% for s in word.synonyms.all %}
+              <a class="btn btn-sm btn-outline-dark"
+                 href="{% url 'word_detail' s.pk %}">
+                {{ s.title }}
+              </a>
+            {% empty %}
+              <span class="text-muted">Нет синонимов.</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-muted">Нет синонимов.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

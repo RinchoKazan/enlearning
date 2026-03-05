@@ -1,10 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>{% block title %}{% endblock %}</title>
+
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
 </head>
 <body>
-Привет мир
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <!-- Левая часть -->
+        <a class="navbar-brand" href="/">Главная</a>
+
+        <!-- Правая часть -->
+        <div class="ms-auto d-flex align-items-center">
+
+            <!-- Поиск -->
+            <form class="d-flex me-3" method="get" action="#">
+                <div class="input-group input-group-sm search-group">
+                    <input
+                            type="search"
+                            name="q"
+                            class="form-control search-input"
+                            placeholder="Поиск..."
+                    >
+                    <button type="submit" class="btn search-btn">
+                        🔍
+                    </button>
+                </div>
+            </form>
+
+            <!-- Кнопка входа -->
+            {% if user.is_authenticated %}
+
+            <!-- Профиль -->
+            <a href="{% url 'profile' %}" class="btn btn-outline-light btn-sm me-2">
+                Профиль
+            </a>
+
+            <!-- Выход -->
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light btn-sm">
+                    Выйти
+                </button>
+            </form>
+            {% else %}
+
+            <!-- Вход -->
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">
+                Войти
+            </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
 </body>
 </html>
